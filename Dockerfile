@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y \
 # simplex-chat: pinned binary + SHA-256 per architecture.
 # When bumping SIMPLEX_VERSION, refresh hashes from the upstream release page:
 # https://github.com/simplex-chat/simplex-chat/releases
-ARG SIMPLEX_VERSION=v7.0.2
+ARG SIMPLEX_VERSION=v7.1.5
 # Container hotfix suffix. Empty by default so the image version == the SimpleX
 # version. Set for a container-only re-release (SimpleX unchanged), e.g.
 # --build-arg IMAGE_REVISION=-1  -> image version v6.5.6-1
@@ -23,8 +23,8 @@ LABEL org.opencontainers.image.title="simplex-websocket-bridge" \
       org.opencontainers.image.licenses="MIT AND AGPL-3.0-only" \
       org.opencontainers.image.version="${SIMPLEX_VERSION}${IMAGE_REVISION}"
 
-ARG SIMPLEX_SHA256_X86_64=5afb1d25efe5ccf564a1ab124bc7f410a7a73171c974a4d8b7f4d8f2e3d62e77
-ARG SIMPLEX_SHA256_AARCH64=91f332edc813cab78a848da7ba75ed91bcb8d09abf1fc92eca74330dc29ec970
+ARG SIMPLEX_SHA256_X86_64=85a7ef602f208206103d8c072adb37b575ecc68b42fe68dad8c97afc3e510bf5
+ARG SIMPLEX_SHA256_AARCH64=6e1fc12fbfd819e05de872fe29472f6be6553c4ee7ee223e4a1ed8bedf5038a0
 ARG TARGETARCH
 RUN case "$TARGETARCH" in \
     amd64) SIMPLEX_ARCH="x86_64"; SIMPLEX_SHA256="${SIMPLEX_SHA256_X86_64}" ;; \
@@ -39,9 +39,9 @@ RUN case "$TARGETARCH" in \
 # websocat: pinned binary + SHA-256 per architecture.
 # When bumping WEBSOCAT_VERSION, refresh hashes from the upstream release page:
 # https://github.com/vi/websocat/releases
-ARG WEBSOCAT_VERSION=v1.14.1
-ARG WEBSOCAT_SHA256_X86_64=66f8dd3a0394761556339117f8bb5123bddefd44e087af2a72ec22b0bd08d514
-ARG WEBSOCAT_SHA256_AARCH64=711a69576a2ff473fb01a90ffafb571c2ed019e55479d7ae71b12c2eadeb7011
+ARG WEBSOCAT_VERSION=v1.14.2
+ARG WEBSOCAT_SHA256_X86_64=cd26f92cb507f620e2d54fe6e126f4dc191f3eee90f2b53bccf07eac0645ec84
+ARG WEBSOCAT_SHA256_AARCH64=cdd6b0bee24c81c537cb9ef257b433625355e0bbe002235f8df1e70acbd2c1dd
 ARG TARGETARCH
 RUN case "$TARGETARCH" in \
     amd64) WEBSOCAT_ARCH="x86_64"; WEBSOCAT_SHA256="${WEBSOCAT_SHA256_X86_64}" ;; \
